@@ -10,20 +10,17 @@
     var u=n%10; var cu=u*u*u;
     return S(
       { steps:[
-        step('Step 1 - Only the last digit matters','<br>To find the unit (last) digit of '+K(POW(n,3))+', we only need the last digit of '+K(n)+', which is '+K(u)+'. The rest of the number does not change the last digit of the cube.'),
-        step('Step 2 - Cube that last digit','<br>'+K(POW(u,3)+' = '+cu)+'.'),
-        step('Step 3 - Keep its last digit','<br>The last digit of '+K(cu)+' is '+K(ansDigit)+', so the unit digit of '+K(POW(n,3))+' is '+K(ansDigit)+'.')
-      ], shortcut:'Cube only the last digit and keep its last digit: '+K(ansDigit)+'.', hint:'The unit digit of a cube depends only on the unit digit of the original number.' },
+        step('Step 1 - Look only at the last digit','<br>The unit digit of '+K(POW(n,3))+' depends only on the last digit of '+K(n)+', which is '+K(u)+'.'),
+        step('Step 2 - Cube that digit','<br>'+K(POW(u,3)+' = '+cu)+', and its last digit is '+K(ansDigit)+'.')
+      ], shortcut:'Cube the last digit, keep its last digit: '+K(ansDigit)+'.', hint:'A cube unit digit comes only from the number last digit.' },
       { steps:[
-        step('Step 1 - Sirf last digit important hai','<br>'+K(POW(n,3))+' ka unit (last) digit nikalne ke liye sirf '+K(n)+' ka last digit chahiye, jo '+K(u)+' hai. Baaki number last digit ko nahi badalta.'),
-        step('Step 2 - Us last digit ka cube karo','<br>'+K(POW(u,3)+' = '+cu)+'.'),
-        step('Step 3 - Uska last digit lo','<br>'+K(cu)+' ka last digit '+K(ansDigit)+' hai, isliye '+K(POW(n,3))+' ka unit digit '+K(ansDigit)+' hai.')
-      ], shortcut:'Sirf last digit ka cube karo aur uska last digit lo: '+K(ansDigit)+'.', hint:'Cube ka unit digit sirf original number ke unit digit par depend karta hai.' },
+        step('Step 1 - Sirf last digit dekho','<br>'+K(POW(n,3))+' ka unit digit sirf '+K(n)+' ke last digit '+K(u)+' par depend karta hai.'),
+        step('Step 2 - Us digit ka cube karo','<br>'+K(POW(u,3)+' = '+cu)+', iska last digit '+K(ansDigit)+' hai.')
+      ], shortcut:'Last digit ka cube karo, uska last digit lo: '+K(ansDigit)+'.', hint:'Cube ka unit digit sirf number ke unit digit se aata hai.' },
       { steps:[
-        step('चरण 1 - केवल अंतिम अंक मायने रखता है','<br>'+K(POW(n,3))+' का इकाई (अंतिम) अंक निकालने के लिए हमें केवल '+K(n)+' का अंतिम अंक चाहिए, जो '+K(u)+' है। बाकी संख्या घन के अंतिम अंक को नहीं बदलती।'),
-        step('चरण 2 - उस अंतिम अंक का घन करो','<br>'+K(POW(u,3)+' = '+cu)+'।'),
-        step('चरण 3 - उसका अंतिम अंक लो','<br>'+K(cu)+' का अंतिम अंक '+K(ansDigit)+' है, इसलिए '+K(POW(n,3))+' का इकाई अंक '+K(ansDigit)+' है।')
-      ], shortcut:'केवल अंतिम अंक का घन करो और उसका अंतिम अंक लो: '+K(ansDigit)+'।', hint:'घन का इकाई अंक केवल मूल संख्या के इकाई अंक पर निर्भर करता है।' }
+        step('चरण 1 - केवल अंतिम अंक देखो','<br>'+K(POW(n,3))+' का इकाई अंक केवल '+K(n)+' के अंतिम अंक '+K(u)+' पर निर्भर करता है।'),
+        step('चरण 2 - उस अंक का घन करो','<br>'+K(POW(u,3)+' = '+cu)+', इसका अंतिम अंक '+K(ansDigit)+' है।')
+      ], shortcut:'अंतिम अंक का घन करो, उसका अंतिम अंक लो: '+K(ansDigit)+'।', hint:'घन का इकाई अंक केवल संख्या के इकाई अंक से आता है।' }
     );
   };
 
@@ -31,20 +28,17 @@
     var u=cube%10;
     return S(
       { steps:[
-        step('Step 1 - Look at the last digit of the cube','<br>For '+K(CRT(cube))+', focus only on the last digit of '+K(cube)+', which is '+K(u)+'.'),
-        step('Step 2 - Use the cube-ending pattern','<br>When you cube the digits 0-9, each gives a different last digit. The pairs 2 and 8 swap, 3 and 7 swap, and every other digit stays the same. A cube ending in '+K(u)+' must come from a root ending in '+K(ansDigit)+'.'),
-        step('Step 3 - Write the answer','<br>So '+K(CRT(cube))+' ends in the digit '+K(ansDigit)+'.')
-      ], shortcut:'Match the cube last digit back to its root digit (2 and 8 swap, 3 and 7 swap, rest same): '+K(ansDigit)+'.', hint:'The last digit of a perfect cube tells you the last digit of its cube root.' },
+        step('Step 1 - Last digit of the cube','<br>For '+K(CRT(cube))+', look at the last digit of '+K(cube)+', which is '+K(u)+'.'),
+        step('Step 2 - Reverse the cube pattern','<br>2 and 8 swap, 3 and 7 swap, others stay same. A cube ending in '+K(u)+' has a cube root ending in '+K(ansDigit)+'.')
+      ], shortcut:'Map the cube last digit to the root digit (2-8, 3-7 swap): '+K(ansDigit)+'.', hint:'A perfect cube last digit fixes its cube root last digit.' },
       { steps:[
-        step('Step 1 - Cube ke last digit par dhyan do','<br>'+K(CRT(cube))+' ke liye sirf '+K(cube)+' ka last digit dekho, jo '+K(u)+' hai.'),
-        step('Step 2 - Cube-ending pattern yaad karo','<br>0-9 tak har digit ka cube ek alag last digit deta hai. 2 aur 8 aapas mein swap, 3 aur 7 swap, baaki same rehte hain. '+K(u)+' par khatam hone wala cube '+K(ansDigit)+' par khatam hone wale root se aata hai.'),
-        step('Step 3 - Answer likho','<br>Toh '+K(CRT(cube))+' '+K(ansDigit)+' digit par khatam hota hai.')
-      ], shortcut:'Cube ke last digit ko root digit se match karo (2-8 swap, 3-7 swap, baaki same): '+K(ansDigit)+'.', hint:'Perfect cube ka last digit uske cube root ka last digit bata deta hai.' },
+        step('Step 1 - Cube ka last digit','<br>'+K(CRT(cube))+' ke liye '+K(cube)+' ka last digit '+K(u)+' dekho.'),
+        step('Step 2 - Cube pattern ulta karo','<br>2-8 swap, 3-7 swap, baaki same. '+K(u)+' par khatam cube ka root '+K(ansDigit)+' par khatam hota hai.')
+      ], shortcut:'Cube ke last digit ko root digit se map karo (2-8, 3-7 swap): '+K(ansDigit)+'.', hint:'Perfect cube ka last digit uske cube root ka last digit fix karta hai.' },
       { steps:[
-        step('चरण 1 - घन के अंतिम अंक पर ध्यान दो','<br>'+K(CRT(cube))+' के लिए केवल '+K(cube)+' का अंतिम अंक देखो, जो '+K(u)+' है।'),
-        step('चरण 2 - घन-अंत पैटर्न याद करो','<br>0-9 तक हर अंक का घन एक अलग अंतिम अंक देता है। 2 और 8 आपस में बदलते हैं, 3 और 7 बदलते हैं, बाकी समान रहते हैं। '+K(u)+' पर समाप्त होने वाला घन '+K(ansDigit)+' पर समाप्त होने वाले मूल से आता है।'),
-        step('चरण 3 - उत्तर लिखो','<br>तो '+K(CRT(cube))+' अंक '+K(ansDigit)+' पर समाप्त होता है।')
-      ], shortcut:'घन के अंतिम अंक को मूल अंक से मिलाओ (2-8, 3-7 बदलते, बाकी समान): '+K(ansDigit)+'।', hint:'पूर्ण घन का अंतिम अंक उसके घनमूल का अंतिम अंक बता देता है।' }
+        step('चरण 1 - घन का अंतिम अंक','<br>'+K(CRT(cube))+' के लिए '+K(cube)+' का अंतिम अंक '+K(u)+' देखो।'),
+        step('चरण 2 - घन पैटर्न उल्टा करो','<br>2-8 बदलते, 3-7 बदलते, बाकी समान। '+K(u)+' पर समाप्त घन का मूल '+K(ansDigit)+' पर समाप्त होता है।')
+      ], shortcut:'घन के अंतिम अंक को मूल अंक से मिलाओ (2-8, 3-7 swap): '+K(ansDigit)+'।', hint:'पूर्ण घन का अंतिम अंक उसके घनमूल का अंतिम अंक तय करता है।' }
     );
   };
 
@@ -52,20 +46,20 @@
     var chk=ansDigit*ansDigit*ansDigit;
     return S(
       { steps:[
-        step('Step 1 - Understand the question','<br>We want a number whose cube ends in the digit '+K(d)+'.'),
-        step('Step 2 - Reverse the cube-ending pattern','<br>Each digit cubed gives a unique last digit (2 and 8 swap, 3 and 7 swap, the rest stay the same). A cube ending in '+K(d)+' comes from the number '+K(ansDigit)+'.'),
-        step('Step 3 - Verify','<br>'+K(POW(ansDigit,3)+' = '+chk)+', which ends in '+K(d)+'. Correct.')
-      ], shortcut:'Reverse the cube-ending pattern (2 and 8 swap, 3 and 7 swap, rest same): '+K(ansDigit)+'.', hint:'Ask which single digit, when cubed, leaves the given last digit.' },
+        step('Step 1 - What we want','<br>A number whose cube ends in '+K(d)+'.'),
+        step('Step 2 - Reverse the pattern','<br>2-8 swap, 3-7 swap, others same, so the number is '+K(ansDigit)+'.'),
+        step('Step 3 - Check','<br>'+K(POW(ansDigit,3)+' = '+chk)+' ends in '+K(d)+'. Correct.')
+      ], shortcut:'Reverse the cube pattern (2-8, 3-7 swap): '+K(ansDigit)+'.', hint:'Which single digit cubed leaves this last digit?' },
       { steps:[
-        step('Step 1 - Sawaal samjho','<br>Hume aisa number chahiye jiska cube digit '+K(d)+' par khatam ho.'),
-        step('Step 2 - Cube-ending pattern ulta lagao','<br>Har digit ka cube ek unique last digit deta hai (2-8 swap, 3-7 swap, baaki same). '+K(d)+' par khatam hone wala cube number '+K(ansDigit)+' se aata hai.'),
-        step('Step 3 - Check karo','<br>'+K(POW(ansDigit,3)+' = '+chk)+', jo '+K(d)+' par khatam hota hai. Sahi.')
-      ], shortcut:'Cube-ending pattern ulta karo (2-8, 3-7 swap, baaki same): '+K(ansDigit)+'.', hint:'Socho kaunsa single digit cube karne par diya gaya last digit deta hai.' },
+        step('Step 1 - Kya chahiye','<br>Aisa number jiska cube '+K(d)+' par khatam ho.'),
+        step('Step 2 - Pattern ulta karo','<br>2-8 swap, 3-7 swap, baaki same, toh number '+K(ansDigit)+' hai.'),
+        step('Step 3 - Check','<br>'+K(POW(ansDigit,3)+' = '+chk)+' '+K(d)+' par khatam hota hai. Sahi.')
+      ], shortcut:'Cube pattern ulta karo (2-8, 3-7 swap): '+K(ansDigit)+'.', hint:'Kaunsa single digit cube karne par yeh last digit deta hai?' },
       { steps:[
-        step('चरण 1 - प्रश्न समझो','<br>हमें ऐसी संख्या चाहिए जिसका घन अंक '+K(d)+' पर समाप्त हो।'),
-        step('चरण 2 - घन-अंत पैटर्न उल्टा लगाओ','<br>हर अंक का घन एक अद्वितीय अंतिम अंक देता है (2-8 बदलते, 3-7 बदलते, बाकी समान)। '+K(d)+' पर समाप्त होने वाला घन संख्या '+K(ansDigit)+' से आता है।'),
-        step('चरण 3 - जाँचो','<br>'+K(POW(ansDigit,3)+' = '+chk)+', जो '+K(d)+' पर समाप्त होता है। सही।')
-      ], shortcut:'घन-अंत पैटर्न उल्टा करो (2-8, 3-7 बदलते, बाकी समान): '+K(ansDigit)+'।', hint:'सोचो कौन-सा एक अंक घन करने पर दिया गया अंतिम अंक देता है।' }
+        step('चरण 1 - क्या चाहिए','<br>ऐसी संख्या जिसका घन '+K(d)+' पर समाप्त हो।'),
+        step('चरण 2 - पैटर्न उल्टा करो','<br>2-8 बदलते, 3-7 बदलते, बाकी समान, तो संख्या '+K(ansDigit)+' है।'),
+        step('चरण 3 - जाँचो','<br>'+K(POW(ansDigit,3)+' = '+chk)+' '+K(d)+' पर समाप्त होता है। सही।')
+      ], shortcut:'घन पैटर्न उल्टा करो (2-8, 3-7 swap): '+K(ansDigit)+'।', hint:'कौन-सा एक अंक घन करने पर यह अंतिम अंक देता है?' }
     );
   };
 
@@ -73,14 +67,38 @@
     var u=n%10;
     return S(
       { steps:[
-        step('Step 1 - Last digit of the square','<br>'+K(POW(n,2))+' has the same last digit as '+K(POW(u,2)+' = '+(u*u))+', which is '+K(sqD)+'.'),
-        step('Step 2 - Last digit of the cube','<br>'+K(POW(n,3))+' has the same last digit as '+K(POW(u,3)+' = '+(u*u*u))+', which is '+K(cbD)+'.'),
-        step('Step 3 - Compare the two','<br>The square ends in '+K(sqD)+' and the cube ends in '+K(cbD)+', so the answer is '+ans+'.')
-      ], shortcut:'Compare the last digit of '+K(POW(u,2))+' and '+K(POW(u,3))+': '+ans+'.', hint:'Only the unit digit of n decides the unit digits of both its square and its cube.' },
+        step('Step 1 - Last digit of the square','<br>'+K(POW(u,2)+' = '+(u*u))+', so '+K(POW(n,2))+' ends in '+K(sqD)+'.'),
+        step('Step 2 - Last digit of the cube','<br>'+K(POW(u,3)+' = '+(u*u*u))+', so '+K(POW(n,3))+' ends in '+K(cbD)+'.'),
+        step('Step 3 - Compare','<br>The square ends in '+K(sqD)+', the cube ends in '+K(cbD)+'; the answer is '+ans+'.')
+      ], shortcut:'Compare last digits of '+K(POW(u,2))+' and '+K(POW(u,3))+': '+ans+'.', hint:'Only the last digit of n decides both unit digits.' },
       { steps:[
-        step('Step 1 - Square ka last digit','<br>'+K(POW(n,2))+' ka last digit '+K(POW(u,2)+' = '+(u*u))+' jaisa hi hai, yaani '+K(sqD)+'.'),
-        step('Step 2 - Cube ka last digit','<br>'+K(POW(n,3))+' ka last digit '+K(POW(u,3)+' = '+(u*u*u))+' jaisa hi hai, yaani '+K(cbD)+'.'),
-        step('Step 3 - Compare karo','<br>Square '+K(sqD)+' par aur cube '+K(cbD)+' par khatam hota hai, isliye answer '+ans+' hai.')
-      ], shortcut:'Sirf '+K(POW(u,2))+' aur '+K(POW(u,3))+' ke last digit compare karo: '+ans+'.', hint:'n ka sirf unit digit hi uske square aur cube dono ke unit digit decide karta hai.' },
+        step('Step 1 - Square ka last digit','<br>'+K(POW(u,2)+' = '+(u*u))+', toh '+K(POW(n,2))+' '+K(sqD)+' par khatam.'),
+        step('Step 2 - Cube ka last digit','<br>'+K(POW(u,3)+' = '+(u*u*u))+', toh '+K(POW(n,3))+' '+K(cbD)+' par khatam.'),
+        step('Step 3 - Compare','<br>Square '+K(sqD)+', cube '+K(cbD)+' par; answer '+ans+'.')
+      ], shortcut:''+K(POW(u,2))+' aur '+K(POW(u,3))+' ke last digit compare karo: '+ans+'.', hint:'Sirf n ka last digit dono unit digit decide karta hai.' },
       { steps:[
-        step('चरण 1 - वर्ग का अंतिम अंक','<br>'+K(POW(n,2))+' का अंतिम अंक '+K(POW(u,2)+' = '+(u*u))+' जैसा ही है, यान
+        step('चरण 1 - वर्ग का अंतिम अंक','<br>'+K(POW(u,2)+' = '+(u*u))+', तो '+K(POW(n,2))+' '+K(sqD)+' पर समाप्त।'),
+        step('चरण 2 - घन का अंतिम अंक','<br>'+K(POW(u,3)+' = '+(u*u*u))+', तो '+K(POW(n,3))+' '+K(cbD)+' पर समाप्त।'),
+        step('चरण 3 - तुलना','<br>वर्ग '+K(sqD)+', घन '+K(cbD)+' पर; उत्तर '+ans+'।')
+      ], shortcut:''+K(POW(u,2))+' और '+K(POW(u,3))+' के अंतिम अंक की तुलना: '+ans+'।', hint:'केवल n का अंतिम अंक दोनों इकाई अंक तय करता है।' }
+    );
+  };
+
+  window.buildCubeSumUnitDigitSolution=function(a,b,ansDigit){
+    var ua=a%10,ub=b%10; var da=(ua*ua*ua)%10,db=(ub*ub*ub)%10; var s=da+db;
+    return S(
+      { steps:[
+        step('Step 1 - Unit digit of each cube','<br>'+K(POW(a,3))+' ends in '+K(da)+' and '+K(POW(b,3))+' ends in '+K(db)+'.'),
+        step('Step 2 - Add and keep the last digit','<br>'+K(da+' + '+db+' = '+s)+', last digit '+K(ansDigit)+'.')
+      ], shortcut:'Add the two cube unit digits, keep the last digit: '+K(ansDigit)+'.', hint:'Find each cube unit digit, then add and take the last digit.' },
+      { steps:[
+        step('Step 1 - Har cube ka unit digit','<br>'+K(POW(a,3))+' '+K(da)+' par aur '+K(POW(b,3))+' '+K(db)+' par khatam.'),
+        step('Step 2 - Jodo aur last digit lo','<br>'+K(da+' + '+db+' = '+s)+', last digit '+K(ansDigit)+'.')
+      ], shortcut:'Dono cube ke unit digit jodo, last digit lo: '+K(ansDigit)+'.', hint:'Har cube ka unit digit nikalo, fir jodo aur last digit lo.' },
+      { steps:[
+        step('चरण 1 - हर घन का इकाई अंक','<br>'+K(POW(a,3))+' '+K(da)+' पर और '+K(POW(b,3))+' '+K(db)+' पर समाप्त।'),
+        step('चरण 2 - जोड़ो और अंतिम अंक लो','<br>'+K(da+' + '+db+' = '+s)+', अंतिम अंक '+K(ansDigit)+'।')
+      ], shortcut:'दोनों घन के इकाई अंक जोड़ो, अंतिम अंक लो: '+K(ansDigit)+'।', hint:'हर घन का इकाई अंक निकालो, फिर जोड़ो और अंतिम अंक लो।' }
+    );
+  };
+})();
