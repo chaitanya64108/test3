@@ -12,10 +12,10 @@
       'Find the exact value of '+expr+'. (Hint: call the whole sum x and cube both sides.)',
       'Iski exact value nikaalo: '+expr+'. (Hint: pure sum ko x maano aur dono taraf cube karo.)',
       'इसका सही मान ज्ञात कीजिए: '+expr+'। (संकेत: पूरे योग को x मानकर दोनों ओर घन (cube) कीजिए।)'
-    ),ans:String(t),w:[String(t+1),String(t+2),'0']};
+    ),ans:String(t),w:[String(t+1),String(t+2),'0'],solution:window.buildCbIdentitySolution(a,b,t)};
   });
   H.vars('cb_identity',[
-    function(){ var a=rint(2,6),b=rint(2,6); var c=-(a+b); var ans=3*a*b*c; return {question:tri('If a + b + c = 0 with a = '+a+', b = '+b+' and c = '+c+', find the value of a³ + b³ + c³.','Agar a + b + c = 0 jahan a = '+a+', b = '+b+' aur c = '+c+', to a³ + b³ + c³ ka value nikaalo.','यदि a + b + c = 0 जहाँ a = '+a+', b = '+b+' और c = '+c+', तो a³ + b³ + c³ का मान ज्ञात कीजिए।'),ans:String(ans),w:[String(a*b*c),'0',String(-ans)]}; }
+    function(){ var a=rint(2,6),b=rint(2,6); var c=-(a+b); var ans=3*a*b*c; return {question:tri('If a + b + c = 0 with a = '+a+', b = '+b+' and c = '+c+', find the value of a³ + b³ + c³.','Agar a + b + c = 0 jahan a = '+a+', b = '+b+' aur c = '+c+', to a³ + b³ + c³ ka value nikaalo.','यदि a + b + c = 0 जहाँ a = '+a+', b = '+b+' और c = '+c+', तो a³ + b³ + c³ का मान ज्ञात कीजिए।'),ans:String(ans),w:[String(a*b*c),'0',String(-ans)],solution:window.buildCbIdentitySumZeroSolution(a,b,c)}; }
   ]);
 
   /* 80. System with Roots: sqrt x + sqrt y = a, sqrt x - sqrt y = b */
@@ -28,10 +28,10 @@
       'Solve the system '+e1+' and '+e2+'. Find the value of x.',
       'Is system ko solve karo: '+e1+' aur '+e2+'. x ki value nikaalo.',
       'इस निकाय को हल कीजिए: '+e1+' और '+e2+'। x का मान ज्ञात कीजिए।'
-    ),ans:String(m*m),w:[String(n*n),String((m+n)*(m+n)),String(m*n)]};
+    ),ans:String(m*m),w:[String(n*n),String((m+n)*(m+n)),String(m*n)],solution:window.buildSystemRootsXSolution(a,b)};
   });
   H.vars('system_roots',[
-    function(){ var m=rint(3,8),n=rint(1,m-1); var a=m+n,g=m*n; var e1=K(RT('x')+' + '+RT('y')+' = '+a); var e2=K(RT('xy')+' = '+g); return {question:tri('Given '+e1+' and '+e2+', find the value of x + y.','Diya gaya '+e1+' aur '+e2+', x + y ki value nikaalo.','दिया गया '+e1+' और '+e2+', x + y का मान ज्ञात कीजिए।'),ans:String(m*m+n*n),w:[String(a*a),String(a*a+2*g),String(2*g)]}; }
+    function(){ var m=rint(3,8),n=rint(1,m-1); var a=m+n,g=m*n; var e1=K(RT('x')+' + '+RT('y')+' = '+a); var e2=K(RT('xy')+' = '+g); return {question:tri('Given '+e1+' and '+e2+', find the value of x + y.','Diya gaya '+e1+' aur '+e2+', x + y ki value nikaalo.','दिया गया '+e1+' और '+e2+', x + y का मान ज्ञात कीजिए।'),ans:String(m*m+n*n),w:[String(a*a),String(a*a+2*g),String(2*g)],solution:window.buildSystemRootsSumSolution(a,g)}; }
   ]);
 
   /* 81. Combined Geometry: square diagonal = s sqrt 2 */
@@ -41,9 +41,9 @@
       'A square has an area of '+A+' cm². Find the exact length of its diagonal.',
       'Ek square ka area '+A+' cm² hai. Iske diagonal ki exact length nikaalo.',
       'एक वर्ग का क्षेत्रफल '+A+' cm² है। इसके विकर्ण की सही लंबाई ज्ञात कीजिए।'
-    ),ans:K(s+RT(2))+' cm',w:[K(s+RT(3))+' cm',K((2*s)+RT(2))+' cm',String(2*s)+' cm']};
+    ),ans:K(s+RT(2))+' cm',w:[K(s+RT(3))+' cm',K((2*s)+RT(2))+' cm',String(2*s)+' cm'],solution:window.buildCombinedGeoSquareSolution(s)};
   });
   H.vars('combined_geo',[
-    function(){ var a=rint(3,10); return {question:tri('A cube has a side of '+a+' cm. Find the exact length of its space (longest) diagonal.','Ek cube ki side '+a+' cm hai. Iske space (sabse lambe) diagonal ki exact length nikaalo.','एक घन की भुजा '+a+' cm है। इसके विकर्ण (सबसे लंबे) की सही लंबाई ज्ञात कीजिए।'),ans:K(a+RT(3))+' cm',w:[K(a+RT(2))+' cm',K((a+1)+RT(3))+' cm',String(a*3)+' cm']}; }
+    function(){ var a=rint(3,10); return {question:tri('A cube has a side of '+a+' cm. Find the exact length of its space (longest) diagonal.','Ek cube ki side '+a+' cm hai. Iske space (sabse lambe) diagonal ki exact length nikaalo.','एक घन की भुजा '+a+' cm है। इसके विकर्ण (सबसे लंबे) की सही लंबाई ज्ञात कीजिए।'),ans:K(a+RT(3))+' cm',w:[K(a+RT(2))+' cm',K((a+1)+RT(3))+' cm',String(a*3)+' cm'],solution:window.buildCombinedGeoCubeSolution(a)}; }
   ]);
 })();
