@@ -98,9 +98,9 @@
     return S(en,hing,hi);
   };
 
-  // items = [{v:number, l:katex-label-string}] coefficient roots c√n compared by c²n
+  // items = [{v:c²n (inside value), l:katex-label-string}] coefficient roots c√n compared by c²n
   window.buildArrangeCoeffSolution=function(items){
-    var pairs=items.map(function(it){return {l:it.l,v:it.v,inside:it.v*it.v};});
+    var pairs=items.map(function(it){return {l:it.l,inside:it.v};});
     var sorted=pairs.slice().sort(function(a,b){return a.inside-b.inside;});
     function line(p){return K(p.l)+' \u2192 '+p.inside;}
     function gen(L){
